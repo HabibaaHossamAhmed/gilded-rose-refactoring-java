@@ -24,7 +24,7 @@ This refactor organizes item behaviors into separate, testable components.
 
 ### 📁 Package Structure
 
-com.gildedrose
+```com.gildedrose
 │
 ├── factories/
 │   └── ItemUpdaterFactory.java        → Creates the right updater for each item type
@@ -43,3 +43,4 @@ com.gildedrose
 │   └── SulfurasUpdater.java           → Handles legendary items (no change)
 │
 └── GildedRose.java                    → Main entry point; delegates to correct updater
+```
