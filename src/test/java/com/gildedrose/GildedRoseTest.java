@@ -151,20 +151,20 @@ class GildedRoseTest {
 
         @Test
         void shouldDecreaseQualityByOneEachDay() {
-            GildedRose app = createApp("foo", 5, 10);
+            GildedRose app = createApp("regularItem", 5, 10);
             app.updateQuality();
             assertEquals(9, getItem(app).quality);
         }
 
         @Test
         void shouldDegradeQualityTwiceAsFastAfterSellInDate() {
-            GildedRose app = createApp("foo", 0, 10);
+            GildedRose app = createApp("regularItem", 0, 10);
             app.updateQuality();
             assertEquals(8, getItem(app).quality);
         }
 
         @ParameterizedTest
-        @CsvSource({"foo, 1, 0", "foo, 0, 0"})
+        @CsvSource({"regularItem, 1, 0", "regularItem, 0, 0"})
         void shouldNotAllowNegativeQuality(String name, int sellIn, int quality) {
             GildedRose app = createApp(name, sellIn, quality);
             app.updateQuality();
@@ -172,7 +172,7 @@ class GildedRoseTest {
         }
 
         @ParameterizedTest
-        @CsvSource({"foo, 1, 51", "foo, 1, 100"})
+        @CsvSource({"regularItem, 1, 51", "regularItem, 1, 100"})
         void shouldNotIncreaseQualityAboveFifty(String name, int sellIn, int quality) {
             GildedRose app = createApp(name, sellIn, quality);
             app.updateQuality();
@@ -181,14 +181,14 @@ class GildedRoseTest {
 
         @Test
         void shouldStopDecreasingQualityWhenZero() {
-            GildedRose app = createApp("foo", 10, 0);
+            GildedRose app = createApp("regularItem", 10, 0);
             app.updateQuality();
             assertEquals(0, getItem(app).quality);
         }
 
         @Test
         void shouldHandleLargeValuesGracefully() {
-            GildedRose app = createApp("foo", 100, 50);
+            GildedRose app = createApp("regularItem", 100, 50);
             app.updateQuality();
             Item item = getItem(app);
             assertEquals(49, item.quality);
@@ -196,7 +196,7 @@ class GildedRoseTest {
         }
 
         @ParameterizedTest
-        @CsvSource({"foo, 5, 10", "foo, 0, 10"})
+        @CsvSource({"regularItem, 5, 10", "regularItem, 0, 10"})
         void shouldDecreaseSellInByOneEachDay(String name, int sellIn, int quality) {
             GildedRose app = createApp(name, sellIn, quality);
             app.updateQuality();
@@ -205,7 +205,7 @@ class GildedRoseTest {
 
         @Test
         void shouldCapQualityAtFifty() {
-            GildedRose app = createApp("foo", 5, 51);
+            GildedRose app = createApp("regularItem", 5, 51);
             app.updateQuality();
             assertEquals(50, getItem(app).quality);
         }
